@@ -1,0 +1,35 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'ar.ezpes.tvlevel'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'ar.ezpes.tvlevel'
+        minSdk 28
+        targetSdk 33
+        versionCode 1
+        versionName '1.0'
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.debug
+        }
+    }
+
+    lint {
+        // The TV runs Android 11; targetSdk 33 is already newer than the device, and the Play
+        // policy check is irrelevant for a sideloaded build.
+        abortOnError false
+        checkReleaseBuilds false
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+}

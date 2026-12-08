@@ -1,0 +1,6 @@
+{
+  "tvIp": "192.168.68.114",
+  "projectRoot": "C:\\dev\\tv-level",
+  "apkRemotePath": "/sdcard/Download/NiveladorTV/NiveladorTV.apk",
+  "adbPort": 5555
+}

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Nivelador TV - Editor de Perfiles</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; background: #121212; color: #eee; }
+        .tab { display: none; }
+        .tab.active { display: block; }
+        table { border-collapse: collapse; width: 100%; margin: 10px 0; background: #1e1e1e; }
+        th, td { border: 1px solid #333; padding: 8px; text-align: center; }
+        input { width: 60px; background: #2a2a2a; border: 1px solid #444; color: #fff; text-align: center; }
+        button { padding: 10px 20px; cursor: pointer; background: #00C896; border: none; color: #0b0b0d; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>Editor de Perfiles Nivelador TV</h1>
+    <button onclick="saveToFile()">Guardar cambios en Profiles.java</button>
+    <p><small>Instrucciones: Edita los valores y guarda. Luego corre el script deploy.ps1 en tu PC.</small></p>
+    
+    <div id="editor">
+        <h2>Perfiles</h2>
+        <div id="content"></div>
+    </div>
+
+    <script>
+        const profiles = {
+            dialog: { name: "Diálogo", trim: 2.5, limT: -6.5, limP: 4.5, eq: [-0.5, 0.0, 1.0, 1.6, 2.0] },
+            movie: { name: "Película", trim: 2.0, limT: -6.5, limP: 4.5, eq: [1.5, 0.0, 1.0, 1.6, 2.0] },
+            music: { name: "Música", trim: 1.5, limT: -6.0, limP: 4.0, eq: [1.5, 0.0, 0.6, 0.8, 2.2] }
+        };
+
+        function render() {
+            let html = '<table><tr><th>Perfil</th><th>Trim</th><th>Lim.Thresh</th><th>Lim.Post</th><th>EQ (5 bandas)</th></tr>';
+            for (let id in profiles) {
+                let p = profiles[id];
+                html += `<tr><td>${p.name}</td><td><input type="number" step="0.1" value="${p.trim}" data-id="${id}" data-field="trim"></td>` +
+                        `<td><input type="number" step="0.1" value="${p.limT}" data-id="${id}" data-field="limT"></td>` +
+                        `<td><input type="number" step="0.1" value="${p.limP}" data-id="${id}" data-field="limP"></td>` +
+                        `<td>${p.eq.map((v, i) => `<input type="number" step="0.1" value="${v}" data-id="${id}" data-field="eq${i}">`).join('')}</td></tr>`;
+            }
+            document.getElementById('content').innerHTML = html + '</table>';
+        }
+
+        function saveToFile() {
+            document.querySelectorAll('input').forEach(input => {
+                let id = input.dataset.id;
+                let field = input.dataset.field;
+                let val = parseFloat(input.value);
+                if (field.startsWith('eq')) profiles[id].eq[field[2]] = val;
+                else profiles[id][field] = val;
+            });
+            alert("Los cambios deben ser aplicados manualmente por ahora al ser un script de edición directa.");
+            console.log(JSON.stringify(profiles, null, 2));
+        }
+        render();
+    </script>
+</body>
+</html>

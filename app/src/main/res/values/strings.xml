@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Nivelador TV</string>
+    <string name="starting">Iniciando…</string>
+    <string name="p1">Nivelado</string>
+    <string name="p2">Diálogo</string>
+    <string name="p3">Música</string>
+    <string name="target_label">Nivel objetivo</string>
+    <string name="target_value">-18 dB</string>
+    <string name="target_fmt">%1$d dB</string>
+    <string name="bypass">Bypass · A/B</string>
+    <string name="resume">Volver al perfil</string>
+    <string name="control">Control en pantalla</string>
+    <string name="stop">Detener</string>
+    <string name="footnote">Procesa todo lo que suena por Android: apps del televisor incluidas. La barra muestra el nivel de salida; el AGC lo lleva despacio hacia el objetivo. HDMI directo no pasa por acá.</string>
+    <string name="learn">Asignar botón</string>
+    <string name="panel">Probar panel</string>
+    <string name="learned_none">Sin botón asignado.</string>
+    <string name="learned_fmt">Botón asignado: tecla %1$d · scan %2$d</string>
+    <string name="press_button">Apretá ahora el botón del control que quieras usar para el panel…</string>
+    <string name="need_accessibility">Falta activar el atajo en Accesibilidad → Nivelador TV, y volver.</string>
+    <string name="accessibility_label">Atajo del control · Nivelador TV</string>
+    <string name="accessibility_description">Escucha un solo botón del control, el que vos elijas, para mostrar u ocultar el panel del nivelador. No lee la pantalla ni reenvía nada.</string>
+</resources>
