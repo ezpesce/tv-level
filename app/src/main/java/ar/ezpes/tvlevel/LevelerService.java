@@ -77,6 +77,8 @@ public final class LevelerService extends Service {
     private volatile boolean agcRunning;
     private volatile long lastAudioMs;
 
+    public DynamicsProcessing getProcessor() { return processor; }
+
     @Override
     public void onCreate() {
         super.onCreate();
