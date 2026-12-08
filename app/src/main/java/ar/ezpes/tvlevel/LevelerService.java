@@ -68,7 +68,7 @@ public final class LevelerService extends Service {
     static volatile float agcTrimDb = 0f;
     static volatile boolean agcActive;
 
-    private static volatile LevelerService instance;
+    static volatile LevelerService instance;
     private final android.os.Handler mainHandler =
             new android.os.Handler(android.os.Looper.getMainLooper());
     private DynamicsProcessing processor;
@@ -81,6 +81,7 @@ public final class LevelerService extends Service {
     public void onCreate() {
         super.onCreate();
         instance = this;
+        WebMonitorServer.start();
         NotificationManager nm = getSystemService(NotificationManager.class);
         if (nm != null && nm.getNotificationChannel(CHANNEL_ID) == null) {
             NotificationChannel ch = new NotificationChannel(
@@ -906,6 +907,7 @@ public final class LevelerService extends Service {
         if (instance == this) {
             instance = null;
         }
+        WebMonitorServer.stop();
         hideFloating();
         release();
         running = false;
